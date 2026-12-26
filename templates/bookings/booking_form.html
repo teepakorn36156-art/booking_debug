@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<h1>จองห้อง</h1>
+<form method="post">
+    <p>ห้อง:
+        <select name="room_id">
+            {% for room in rooms %}
+            <option value="{{ room.id }}">{{ room.name }} - {{ room.price_per_hour }} บาท/ชม.</option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>ชื่อผู้จอง: <input type="text" name="customer_name" maxlength="100" required></p>
+    <p>วันที่: <input type="date" name="date" required></p>
+    <p>ตั้งแต่ (8-20 น.): <input type="number" name="start_hour" required></p>
+    <p>ถึง (8-20 น.): <input type="number" name="end_hour" required></p>
+    <p>หมายเหตุ: <textarea name="note"></textarea></p>
+    <button type="submit">จอง</button>
+</form>
+{% endblock %}

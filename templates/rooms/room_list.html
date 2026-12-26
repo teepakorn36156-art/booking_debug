@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<h1>ห้องประชุม</h1>
+<ul>
+    {% for room in rooms %}
+    <li>{{ room.name }} - {{ room.price_per_hour }} บาท/ชั่วโมง (จุ {{ room.capacity }} คน)</li>
+    {% empty %}
+    <li>ไม่มีห้อง</li>
+    {% endfor %}
+</ul>
+{% endblock %}

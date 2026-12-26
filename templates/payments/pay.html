@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<h1>ชำระเงิน</h1>
+<p>การจอง #{{ booking.id }} - {{ booking.room.name }}</p>
+<p>ยอดชำระ {{ booking.total_price }} บาท</p>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="amount" value="{{ booking.total_price }}">
+    <button type="submit">ยืนยันการชำระ</button>
+</form>
+{% endblock %}

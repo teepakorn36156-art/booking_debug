@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ระบบจองห้องประชุม{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'room_list' %}">ห้องประชุม</a></li>
+            <li><a href="{% url 'booking_form' %}">จองห้อง</a></li>
+            <li><a href="{% url 'booking_list' %}">รายการจอง</a></li>
+        </ul>
+    </nav>
+    {% for message in messages %}
+        <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+    {% block contents %}
+    {% endblock %}
+</body>
+</html>

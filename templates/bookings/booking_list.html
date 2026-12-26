@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block contents %}
+<h1>รายการจอง</h1>
+<ul>
+    {% for booking in bookings %}
+    <li>
+        #{{ booking.id }} {{ booking.room.name }} | {{ booking.customer_name }} |
+        {{ booking.date|date:"d/m/Y" }} {{ booking.start_hour }}:00-{{ booking.end_hour }}:00 |
+        {{ booking.total_price }} บาท
+        <div>หมายเหตุ: {{ booking.note|safe }}</div>
+        {% if booking.is_paid %}
+            <span style="color: green;">ชำระแล้ว</span>
+        {% else %}
+            <a href="{% url 'booking_pay' booking.id %}">ชำระเงิน</a>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li>ไม่มีรายการ</li>
+    {% endfor %}
+</ul>
+{% endblock %}
