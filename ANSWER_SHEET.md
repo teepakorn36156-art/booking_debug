@@ -1,6 +1,6 @@
 # ใบตอบ
 
-ชื่อ: ______________
+ชื่อ: ปอนด์
 
 หมายเหตุ: บางอาการจะเห็นได้หลังแก้ข้อก่อนหน้าแล้ว ให้ทำตามลำดับ
 
@@ -9,30 +9,30 @@
 ## ข้อ 1 [ง่าย]
 **อาการ:** ตั้งค่าเสร็จแล้วรัน `migrate` หรือ `runserver` ไม่ผ่าน
 
-- พังที่ไฟล์ / บรรทัด:
-- สาเหตุ (ทำไมถึงพัง):
-- วิธีแก้:
-- ทดสอบยังไงว่าหายแล้ว:
+- พังที่ไฟล์ / บรรทัด:C:\Users\User\Desktop\ALL YEAR 2\fullstack\project\booking_debug\config\settings.py บรรทัด 9 เป็นต้นไป 
+- สาเหตุ (ทำไมถึงพัง):เพราะที่ INSTALLED_APPS ไม่ได้ใส่ payments
+- วิธีแก้:ใส่ payments
+- ทดสอบยังไงว่าหายแล้ว:ใช้คำสั่ง python manage.py check
 
 ---
 
 ## ข้อ 2 [ง่าย]
 **อาการ:** รัน server ได้แล้ว แต่เปิดหน้าเว็บขึ้นหน้า error สีเหลือง บอกว่าหาลิงก์ไม่เจอ
 
-- พังที่ไฟล์ / บรรทัด:
-- สาเหตุ (ทำไมถึงพัง):
-- วิธีแก้:
-- ทดสอบยังไงว่าหายแล้ว:
+- พังที่ไฟล์ / บรรทัด:C:\Users\User\Desktop\ALL YEAR 2\fullstack\project\booking_debug\bookings\urls.py บรรทัด 6
+- สาเหตุ (ทำไมถึงพัง):bookings_list เติม s แต่
+- วิธีแก้:booking_list
+- ทดสอบยังไงว่าหายแล้ว:runserver ได้
 
 ---
 
 ## ข้อ 3 [ง่าย]
 **อาการ:** หน้าห้องประชุมและหน้าจองห้อง error เกี่ยวกับฐานข้อมูล
 
-- พังที่ไฟล์ / บรรทัด:
-- สาเหตุ (ทำไมถึงพัง):
-- วิธีแก้:
-- ทดสอบยังไงว่าหายแล้ว:
+- พังที่ไฟล์ / บรรทัด:C:\Users\User\Desktop\ALL YEAR 2\fullstack\project\booking_debug\bookings\migrations
+- สาเหตุ (ทำไมถึงพัง):django ไม่เจอ column 
+- วิธีแก้:python manage.py makemigrations และ python manage.py migrate
+- ทดสอบยังไงว่าหายแล้ว: runserver ได้
 
 ---
 
